@@ -7,7 +7,11 @@
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf dist && tsc",
+    "prestart": "npm run build",
+    "start": "node dist/server.js",
+    "predev": "npm run build",
+    "dev": "concurrently \"tsc -w\" \"nodemon dist/server.js\""
   },
   "dependencies": {
     "@types/bcrypt": "^6.0.0",
