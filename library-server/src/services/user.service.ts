@@ -18,6 +18,7 @@ export async function register(user: IUser):Promise<IUserModel>{
 
         return newUser
     } catch (error) {
-        throw new Error("Unable to create user at this time")
+        console.log(error)
+        throw new Error("Unable to create user at this time") 
     }
-}
+} 

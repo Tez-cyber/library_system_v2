@@ -2,6 +2,7 @@ import express, { Express, Request, Response } from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 import { config } from "./config/db";
+import { registerRoutes } from "./routes";
 
 
 const PORT = config.server.port;
@@ -18,9 +19,8 @@ app.use(cors());
         
 
         console.log("MongoDb connection successful")
-        app.get("/health", (req: Request, res: Response) => {
-            res.status(200).json({ message: "Server is running properly"});
-        })
+        
+        registerRoutes(app)
         
         app.listen(PORT, () => {
             console.log(`Server running on PORT: ${PORT}`)
